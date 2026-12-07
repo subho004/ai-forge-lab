@@ -60,6 +60,7 @@ Project names below match their upstream GitHub repository names. Click any proj
 | [`dictate`](https://github.com/subho004/dictate)                                   | System-wide voice dictation and select-to-edit desktop app: press a hotkey, speak, and text is transcribed and pasted at the cursor, or used as an AI edit instruction if text is selected.      | Tauri, Rust, TypeScript, AssemblyAI, Gemini                                                                    |
 | [`office-ai`](https://github.com/subho004/office-ai)                               | Browser-based AI office suite: an agent builds spreadsheets, documents, and presentations live in an editable canvas next to the chat, with real `.xlsx`/`.docx`/`.pptx` import/export.          | Next.js, React, FastAPI, Univer, LiteLLM, Gemini                                                               |
 | [`omnia`](https://github.com/subho004/omnia)                                       | Private, self-hosted personal AI agent platform: one isolated OpenClaw sandbox per user with chat, scheduled automations, a managed browser, approvals and a curated API. Alternative to Instinct, Muse and similar companions.| Python, FastAPI, PostgreSQL, NemoClaw/OpenClaw, Docker                                                         |
+| [`cellgemma-teardown`](https://github.com/subho004/cellgemma-teardown)             | Independent, pre-registered teardown of Google DeepMind's CellGemma, run in 8-bit on a 16 GB Mac: decoder sign audit, baseline comparisons, a clamp-and-cap fix, and a Tahoe drug-reversal test.                               | Python, MLX, NumPy/SciPy, uv                                                                                   |
 
 > **Local paths:** each repo is mounted in this monorepo at a submodule path. See the mapping in [Working with Individual Submodules](#-working-with-individual-submodules).
 
@@ -117,6 +118,7 @@ Each project's **display name = its GitHub repo name**. The table below maps tha
 | `dictate`                  | https://github.com/subho004/dictate                  | `dictate`                   |
 | `office-ai`                | https://github.com/subho004/office-ai                | `office-ai`                 |
 | `omnia`                    | https://github.com/subho004/omnia                    | `omnia`                     |
+| `cellgemma-teardown`       | https://github.com/subho004/cellgemma-teardown       | `cellgemma-teardown`        |
 
 To initialize or update a single submodule after cloning:
 
@@ -400,6 +402,23 @@ Companion docs: `docs/` (architecture, API reference, roadmap).
 
 </details>
 
+<details>
+<summary><b>cellgemma-teardown</b> — Reproducibility audit of CellGemma (<code>cellgemma-teardown</code>)</summary>
+
+An independent, pre-registered audit of Google DeepMind's CellGemma perturbation-response model, run locally on a 16 GB Mac with an 8-bit MLX conversion of the official weights.
+
+- **Decoder sign check:** in 12 of 13 shipped Stage-2 decoders the tail of a ranked gene list decodes to the opposite sign of its `+`/`-` flag (15 to 51% of predicted change).
+- **Baselines:** compared against mean-shift-only, leave-one-out perturbed mean and an additive baseline on Adamson, Replogle and Norman (singles and 125 doubles).
+- **Fix test:** sign clamp plus a 100-gene cap brings the model level with the mean-shift baseline on single-gene sets.
+- **Drug reversal:** a leave-drug-out ranking on Tahoe-100M, reported with a training-data leakage caveat.
+- **Method:** hypotheses pre-registered before the runs; every result marked verified or unverified.
+
+**Key tech:** Python, MLX, NumPy/SciPy, uv.
+
+Companion docs: `docs/` (summary, full report, reversal report), `audit/` (pre-registration and result tables).
+
+</details>
+
 ---
 
 ## 🧪 Research Themes
@@ -447,6 +466,11 @@ Bringing agentic LLMs directly into everyday desktop and office workflows — sy
 ### 🔐 Private Personal Agents
 
 Self-hosted, per-user isolated agents with approvals, audit and local inference, as an open alternative to hosted personal assistants — see [`omnia`](https://github.com/subho004/omnia).
+
+
+### 🔬 Model Audits & Reproducibility
+
+Pre-registered, locally-run audits of published models against simple baselines, with open code and every number — see [`cellgemma-teardown`](https://github.com/subho004/cellgemma-teardown).
 
 ---
 

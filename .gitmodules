@@ -86,3 +86,6 @@
 [submodule "omnia"]
 	path = omnia
 	url = https://github.com/subho004/omnia
+[submodule "cellgemma-teardown"]
+	path = cellgemma-teardown
+	url = https://github.com/subho004/cellgemma-teardown
